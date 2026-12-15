@@ -97,9 +97,12 @@ const prevAdd=document.getElementById('addSite');prevAdd.replaceWith(prevAdd.clo
 const siteStyle=document.createElement('style');siteStyle.textContent='.site-image-link{display:block}.site-art{height:235px;background:#ece8f0}.sample-image{display:block;width:100%;height:100%;object-fit:cover}.site-image-link:hover .site-art img{transform:scale(1.025)}';document.head.append(siteStyle);fillProjects('sites');
 </script>
 <script>
-// Start with empty galleries once, then keep anything the owner adds in this browser.
+// Restore the built-in examples when a gallery is empty, then keep owner edits.
 const ownerEditorFlag='lova_owner_editor_v2';
-if(!localStorage.getItem(ownerEditorFlag)){data.graphics=[];data.sites=[];localStorage.setItem('lova_graphics','[]');localStorage.setItem('lova_sites','[]');localStorage.setItem(ownerEditorFlag,'ready')}
+if(!localStorage.getItem(ownerEditorFlag))localStorage.setItem(ownerEditorFlag,'ready');
+if(!data.graphics.length)data.graphics=finalGraphicTypes.map((x,i)=>({title:x[0],category:x[0],desc:x[1],image:sampleGraphic(i)}));
+localStorage.setItem('lova_graphics',JSON.stringify(data.graphics));
+localStorage.setItem('lova_sites',JSON.stringify(data.sites));
 let ownerCategories;try{ownerCategories=JSON.parse(localStorage.getItem('lova_owner_categories')||'{"graphics":[],"sites":[]}')}catch{ownerCategories={graphics:[],sites:[]}}
 const graphicBase=finalGraphicTypes.map(x=>x[0]);
 let graphicLists=ownerCategories.managed?[...new Set(ownerCategories.graphics||[])]:[...new Set([...graphicBase,...(ownerCategories.graphics||[])])],websiteLists=ownerCategories.managed?[...new Set(ownerCategories.sites||[])]:[...new Set([...allowedWebsiteTypes,...(ownerCategories.sites||[])])];
